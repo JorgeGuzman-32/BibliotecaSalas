@@ -28,5 +28,4 @@ public class Reserva {
     @JoinColumn(name = "codigo_sala", nullable = false)
     private Sala sala;
 
-    // Getters and Setters
 }

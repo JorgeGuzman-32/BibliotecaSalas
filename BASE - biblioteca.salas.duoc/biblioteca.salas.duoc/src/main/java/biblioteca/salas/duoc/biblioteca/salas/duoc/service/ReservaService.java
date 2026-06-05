@@ -5,6 +5,8 @@ import biblioteca.salas.duoc.biblioteca.salas.duoc.repository.ReservaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
+//import java.security.PublicKey;
 import java.util.List;
 
 @Service
@@ -27,4 +29,37 @@ public class ReservaService {
     public void deleteById(Integer id) {
         reservaRepository.deleteById(id);
     }
+
+    
+    public List<Reserva> findBySalaCodigo(Integer codigoSala) {
+        return reservaRepository.findBySalaCodigo(codigoSala);
+    }
+
+    public List<Reserva> findByEstudiante(Integer idEstudiante) {
+        return reservaRepository.findByEstudiante(idEstudiante);
+    }
+
+    public List<Reserva> findByFechaSolicitadReservas(java.sql.Date fecha) {
+        return reservaRepository.findByFechaSolicitadReservas(fecha);
+    }
+
+    public List<Reserva> findByEstado(Integer estado) {
+        return reservaRepository.findByEstado(estado);
+    }
+
+    public List<Reserva> findByFechaSolicitadaBetween(java.sql.Date start, java.sql.Date end) {
+        return reservaRepository.findByFechaSolicitadaBetween(start, end);
+    }
+
+    public long countByEstudianteId(Integer idEstudiante) {
+        return reservaRepository.countByEstudianteId(idEstudiante);
+    }
+
+    
+
+
+
+
+
+    
 }
